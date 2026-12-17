@@ -7,87 +7,79 @@ document.addEventListener("DOMContentLoaded", function () {
     const totalPrice = document.getElementById("totalPrice");
     const bookingMessage = document.getElementById("bookingMessage");
 
+    // WhatsApp номериңизди ушул жерге жазыңыз
+    const whatsappNumber = "996707054338";
+
     // Жалпы бааны эсептөө
     function calculatePrice() {
-        if (!tourSelect || !peopleInput || !totalPrice) return;
-
         const tourPrice = Number(tourSelect.value);
         const people = Number(peopleInput.value);
-
         const total = tourPrice * people;
 
         totalPrice.textContent =
             total.toLocaleString("ru-RU") + " сом";
     }
 
-    if (tourSelect) {
-        tourSelect.addEventListener("change", calculatePrice);
-    }
-
-    if (peopleInput) {
-        peopleInput.addEventListener("input", calculatePrice);
-    }
+    tourSelect.addEventListener("change", calculatePrice);
+    peopleInput.addEventListener("input", calculatePrice);
 
     calculatePrice();
 
-    // Брондоо формасы
-    if (bookingForm) {
+    // Брондоо жана WhatsApp
+    bookingForm.addEventListener("submit", function (event) {
 
-        bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-            event.preventDefault();
+        const fullname =
+            document.getElementById("fullname").value.trim();
 
-            const fullname =
-                document.getElementById("fullname").value.trim();
+        const phone =
+            document.getElementById("phone").value.trim();
 
-            const phone =
-                document.getElementById("phone").value.trim();
+        const date =
+            document.getElementById("date").value;
 
-            const date =
-                document.getElementById("date").value;
+        const people = Number(peopleInput.value);
 
-            const people = Number(peopleInput.value);
+        if (!fullname || !phone || !tourSelect.value || !date) {
+            bookingMessage.textContent =
+                "Бардык талааларды толтуруңуз!";
+            bookingMessage.style.color = "red";
+            return;
+        }
 
-            if (
-                !fullname ||
-                !phone ||
-                !tourSelect.value ||
-                !date
-            ) {
-                bookingMessage.textContent =
-                    "Бардык талааларды толтуруңуз!";
-                bookingMessage.style.color = "red";
-                return;
-            }
+        if (!Number.isInteger(people) || people < 1) {
+            bookingMessage.textContent =
+                "Адамдардын санын туура киргизиңиз!";
+            bookingMessage.style.color = "red";
+            return;
+        }
 
-            if (!Number.isInteger(people) || people < 1) {
-                bookingMessage.textContent =
-                    "Адамдардын санын туура киргизиңиз!";
-                bookingMessage.style.color = "red";
-                return;
-            }
+        const tourName =
+            tourSelect.options[tourSelect.selectedIndex].text;
 
-            const tourName =
-                tourSelect.options[tourSelect.selectedIndex].text;
+        const total = Number(tourSelect.value) * people;
 
-            const total =
-                Number(tourSelect.value) * people;
+        const message =
+            "ЖАҢЫ БРОНДОО — KYRGYZTOUR\n\n" +
+            "Аты-жөнү: " + fullname + "\n" +
+            "Телефон: " + phone + "\n" +
+            "Тур: " + tourName + "\n" +
+            "Адамдардын саны: " + people + "\n" +
+            "Саякат күнү: " + date + "\n" +
+            "Жалпы баасы: " +
+            total.toLocaleString("ru-RU") + " сом";
 
-            bookingMessage.style.color = "green";
+        const whatsappURL =
+            "https://wa.me/" + whatsappNumber +
+            "?text=" + encodeURIComponent(message);
 
-            bookingMessage.innerHTML =
-                "<strong>Брондоо өтүнүчүңүз даяр!</strong><br>" +
-                "Аты-жөнү: " + fullname + "<br>" +
-                "Телефон: " + phone + "<br>" +
-                "Тур: " + tourName + "<br>" +
-                "Адамдардын саны: " + people + "<br>" +
-                "Саякат күнү: " + date + "<br>" +
-                "Жалпы баасы: " +
-                total.toLocaleString("ru-RU") + " сом";
+        window.open(whatsappURL, "_blank");
 
-            bookingForm.reset();
-            calculatePrice();
-        });
-    }
+        bookingMessage.style.color = "green";
+        bookingMessage.textContent =
+            "WhatsApp ачылды. Брондоону жөнөтүү үчүн билдирүүнү басыңыз.";
+
+    });
 
 });

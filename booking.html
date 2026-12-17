@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Брондоо — KYRGYZTOUR</title>
+    <link rel="stylesheet" href="stile4.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="index.html" class="logo">
+            KYRGYZ<span>TOUR</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Башкы бет</a>
+            <a href="tours.html">Турлар</a>
+            <a href="booking.html" class="active">Брондоо</a>
+            <a href="map.html">Карта</a>
+            <a href="about.html">Биз жөнүндө</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container page-section">
+
+    <h1>Саякатыңызды брондоңуз</h1>
+    <p class="page-description">
+        Төмөнкү форманы толтуруп, саякатыңызды пландаңыз.
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+
+        <label for="fullname">Аты-жөнүңүз</label>
+        <input type="text" id="fullname"
+               placeholder="Аты-жөнүңүздү жазыңыз" required>
+
+        <label for="phone">Телефон номериңиз</label>
+        <input type="tel" id="phone"
+               placeholder="+996 700 000 000" required>
+
+        <label for="tour">Турду тандаңыз</label>
+        <select id="tour" required>
+            <option value="">Турду тандаңыз</option>
+            <option value="2500">Ала-Арча — 2500 сом</option>
+            <option value="5000">Ысык-Көл — 5000 сом</option>
+            <option value="4500">Соң-Көл — 4500 сом</option>
+            <option value="7000">Көл-Суу — 7000 сом</option>
+            <option value="3500">Жети-Өгүз — 3500 сом</option>
+            <option value="4000">Арсланбап — 4000 сом</option>
+            <option value="3500">Чыйырчык — 3500 сом</option>
+            <option value="4500">Карагой — 4500 сом</option>
+            <option value="3000">Абшыр-Ата — 3000 сом</option>
+            <option value="4500">Гауянь — 4500 сом</option>
+            <option value="8500">Сары-Челек — 8500 сом</option>
+        </select>
+
+        <label for="people">Адамдардын саны</label>
+        <input type="number" id="people"
+               min="1" value="1" required>
+
+        <label for="date">Саякат күнү</label>
+        <input type="date" id="date" required>
+
+        <div class="total-price">
+            Жалпы баасы:
+            <span id="totalPrice">0 сом</span>
+        </div>
+
+        <button type="submit" class="btn">
+            Брондоо жөнөтүү
+        </button>
+
+        <p id="bookingMessage"></p>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 KYRGYZTOUR. Бардык укуктар корголгон.</p>
+</footer>
+
+<script src="script4.js"></script>
+
+</body>
+</html>
